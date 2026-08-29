@@ -1,6 +1,6 @@
 `EgoBindings` is the native JavaScript bridge between a Node Runtime and the Browser Process. It installs `globalThis.ego` in every Node Runtime so the upper-level SDK can access Ego Browser Spaces, tabs, page snapshots, task state, and CDP.
 
-This page documents the JavaScript inputs, outputs, and field meanings of the native `globalThis.ego` contract. For the surrounding process model, see [Ego Browser CLI Architecture](./Home).
+This page documents the JavaScript inputs, outputs, and field meanings of the native `globalThis.ego` contract. For the surrounding process model, see [Ego Browser CLI Architecture](./Ego-Browser-CLI-Architecture).
 
 ## Scope
 
