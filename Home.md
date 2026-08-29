@@ -1,8 +1,8 @@
-# Ego Lite Developer Documentation
+# ego (lite) Developer Documentation
 
-Welcome to the developer documentation for Ego Lite and `ego-browser`.
+Welcome to the developer documentation for ego (lite) and `ego-browser`.
 
-Ego Lite is a Chromium-based browser designed for people and AI agents to work in the same browser without competing for control. The `ego-browser` command-line interface runs JavaScript in an embedded Node.js runtime while the Browser Process continues to own Profiles, Spaces, tabs, login state, and browser operations.
+ego (lite) is a Chromium-based browser designed for people and AI agents to work in the same browser without competing for control. The `ego-browser` command-line interface runs JavaScript in an embedded Node.js runtime while the Browser Process continues to own Profiles, Spaces, tabs, login state, and browser operations.
 
 ## Documentation
 
