@@ -1,5 +1,3 @@
-# Ego Native API Reference
-
 `EgoBindings` is the native JavaScript bridge between a Node Runtime and the Browser Process. It installs `globalThis.ego` in every Node Runtime so the upper-level SDK can access Ego Browser Spaces, tabs, page snapshots, task state, and CDP.
 
 This page documents the JavaScript inputs, outputs, and field meanings of the native `globalThis.ego` contract. For the surrounding process model, see [Ego Browser CLI Architecture](./Home).
@@ -54,11 +52,11 @@ Most asynchronous methods resolve their Promise with an error object:
 
 Lists regular Profiles that may be used to create a Task Space.
 
-#### Input
+**Input**
 
 No arguments.
 
-#### Output
+**Output**
 
 `Promise<object>`:
 
@@ -89,11 +87,11 @@ The internal Ego authentication Profile is not returned. Passing any argument th
 
 Lists Task Spaces managed by the current Browser Process.
 
-#### Input
+**Input**
 
 No arguments.
 
-#### Output
+**Output**
 
 `Promise<object>`:
 
@@ -132,7 +130,7 @@ Passing any argument throws `TypeError`.
 
 Deletes regular Spaces in bulk. This method does not use the current Task Space.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -149,7 +147,7 @@ await ego.deleteSpaces({scope: 'all'});
 await ego.deleteSpaces({ids: [7, 9]});
 ```
 
-#### Output
+**Output**
 
 `Promise<object>`:
 
@@ -171,7 +169,7 @@ If the user cancels closing, the method returns an `EGO_OPERATION_FAILED` error 
 
 Creates an agent-controlled Task Space.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -180,7 +178,7 @@ Creates an agent-controlled Task Space.
 
 Omitting `profileId`, passing an empty string, or passing `'default'` selects the active or last-used regular Profile. A Profile display name is not accepted as a locator.
 
-#### Output
+**Output**
 
 `Promise<object>`:
 
@@ -204,14 +202,14 @@ An unknown Profile returns `EGO_PROFILE_NOT_FOUND`. Failure to create a Space re
 
 Claims an existing Space for agent control.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `id` | `number` | Yes | Numeric Space ID returned by `listTaskSpaces()` |
 | `name` | `string` | No | New name assigned while claiming; omitted or empty preserves the current name |
 
-#### Output
+**Output**
 
 `Promise<object>` with the same shape as `createTaskSpace()`:
 
@@ -229,13 +227,13 @@ Claiming does not select the Space. Call `ego.useTaskSpace(task.id)` before usin
 
 Selects the current Task Space for this EgoBindings instance. It stores the numeric ID locally and does not create, claim, or validate the Space.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `id` | `number` | Yes | Numeric ID returned by `createTaskSpace()`, `claimTaskSpace()`, or `listTaskSpaces()` |
 
-#### Output
+**Output**
 
 Synchronously returns the provided `id`:
 
@@ -249,11 +247,11 @@ Invalid arguments throw `TypeError`.
 
 Closes the selected Task Space and its browser window.
 
-#### Input
+**Input**
 
 No arguments. A Task Space must already be selected.
 
-#### Output
+**Output**
 
 `Promise<string>`:
 
@@ -267,11 +265,11 @@ A missing, unselected, or user-controlled Space returns an error object.
 
 Marks the selected task complete, removes agent task state, and keeps the Space and its tabs open.
 
-#### Input
+**Input**
 
 No arguments. A Task Space must already be selected.
 
-#### Output
+**Output**
 
 `Promise<string>`:
 
@@ -285,13 +283,13 @@ A missing, unselected, or user-controlled Space returns an error object.
 
 Marks the selected task as failed, keeps the Space, and exposes the failure reason to the user.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `message` | `string` | Yes | User-visible task failure reason |
 
-#### Output
+**Output**
 
 `Promise<string>`:
 
@@ -305,11 +303,11 @@ A missing, unselected, or user-controlled Space returns an error object. Invalid
 
 Transfers control of the selected Task Space to the user.
 
-#### Input
+**Input**
 
 No arguments. A Task Space must already be selected.
 
-#### Output
+**Output**
 
 `Promise<string>`:
 
@@ -323,11 +321,11 @@ After handoff, methods requiring agent control return `EGO_TASK_SPACE_USER_IN_CO
 
 Takes control of the selected Task Space back from the user.
 
-#### Input
+**Input**
 
 No arguments. A Task Space must already be selected.
 
-#### Output
+**Output**
 
 `Promise<string>`:
 
@@ -339,13 +337,13 @@ No arguments. A Task Space must already be selected.
 
 Updates the user-visible progress text for the selected task.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `state` | `string` | Yes | Task progress text shown to the user |
 
-#### Output
+**Output**
 
 `Promise<string>`:
 
@@ -361,13 +359,13 @@ A missing, unselected, inactive, or user-controlled Space returns an error objec
 
 Opens a URL in the selected Task Space. An empty or new-tab page may be reused; otherwise Ego creates a foreground tab.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `url` | `string` | Yes | URL to open |
 
-#### Output
+**Output**
 
 `Promise<object>`:
 
@@ -387,11 +385,11 @@ Failure to obtain page contents returns `EGO_WEB_CONTENTS_UNAVAILABLE`. Invalid 
 
 Lists all tabs in the selected Task Space.
 
-#### Input
+**Input**
 
 No arguments. A Task Space must already be selected.
 
-#### Output
+**Output**
 
 `Promise<object>`:
 
@@ -422,7 +420,7 @@ No arguments. A Task Space must already be selected.
 
 Captures a structured snapshot of the active tab.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -433,7 +431,7 @@ Captures a structured snapshot of the active tab.
 | `options.includeStableLocator` | `boolean` | No | Return stable locator hints when available |
 | `options.maxResultLength` | `number` | No | Maximum content length; `0` or omitted means unlimited |
 
-#### Output
+**Output**
 
 `Promise<object>`:
 
@@ -470,14 +468,14 @@ On failure, the Promise rejects with an `Error` containing `message` and `error_
 
 Shows a mouse-move highlight in the content area of the selected Task Space.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `x` | `number` | Yes | Horizontal coordinate relative to the browser content view |
 | `y` | `number` | Yes | Vertical coordinate relative to the browser content view |
 
-#### Output
+**Output**
 
 `Promise<string>`:
 
@@ -493,11 +491,11 @@ A missing, unselected, unavailable, or user-controlled Space returns an error ob
 
 Reads the current Ego Browser version and known update state. It does not trigger a network check, download, or upgrade.
 
-#### Input
+**Input**
 
 No arguments.
 
-#### Output
+**Output**
 
 `Promise<object>`:
 
@@ -521,7 +519,7 @@ Passing any argument throws `TypeError`. Use `ego-browser upgrade` to perform an
 
 Sends a raw CDP message through the selected Task Space.
 
-#### Input
+**Input**
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -534,7 +532,7 @@ ego.sendCDPMessage(JSON.stringify({
 }));
 ```
 
-#### Output
+**Output**
 
 Synchronously returns `undefined`. CDP responses and events arrive through `ego.onCDPMessage`. Failures before dispatch arrive through `ego.onSendCDPMessageError`.
 
@@ -544,7 +542,7 @@ The message is not sent if no Task Space is selected, the Space does not exist, 
 
 Callback property for CDP responses and events.
 
-#### Input
+**Input**
 
 Assign a function to register it. Assign a non-function value to clear it:
 
@@ -554,7 +552,7 @@ ego.onCDPMessage = message => {
 };
 ```
 
-#### Callback output
+**Callback output**
 
 | Parameter | Type | Meaning |
 |---|---|---|
@@ -564,7 +562,7 @@ ego.onCDPMessage = message => {
 
 Callback property for errors occurring before a CDP message is dispatched.
 
-#### Input
+**Input**
 
 Assign a function to register it. Assign a non-function value to clear it:
 
@@ -574,7 +572,7 @@ ego.onSendCDPMessageError = (message, errorCode) => {
 };
 ```
 
-#### Callback output
+**Callback output**
 
 | Parameter | Type | Meaning |
 |---|---|---|
